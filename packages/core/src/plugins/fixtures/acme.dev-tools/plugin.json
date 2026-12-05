@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openship.io/plugin.schema.json",
+  "manifestVersion": 1,
+  "id": "acme.dev-tools",
+  "name": "Acme developer tools",
+  "version": "1.2.0",
+  "publisher": "acme",
+  "description": "Browser-based developer utilities, packaged as an Openship plugin.",
+  "license": "MIT",
+  "homepage": "https://example.com/acme/dev-tools",
+  "engines": { "openship": ">=1.0.0 <2.0.0" },
+  "contributes": { "apps": ["apps/it-tools.json"] }
+}

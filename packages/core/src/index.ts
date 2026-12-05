@@ -77,6 +77,7 @@ export {
 } from "./apps/schema";
 export * from "./apps/install-phases";
 export * from "./apps/install-routing";
+export * from "./plugins";
 export * from "./pricing";
 export * from "./pricing/custom";
 export {

@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openship.io/plugin.schema.json",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "manifestVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Manifest format version. This build understands up to 1."
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*\\.[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Globally unique id: `<publisher>.<name>`, lowercase [a-z0-9-]."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Display name."
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Strict semver version of this package, e.g. 1.2.0."
+    },
+    "publisher": {
+      "type": "string",
+      "maxLength": 50,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Publisher handle. Must equal the part of `id` before the dot."
+    },
+    "description": {
+      "description": "One-line summary.",
+      "type": "string",
+      "maxLength": 500
+    },
+    "license": {
+      "description": "SPDX license identifier.",
+      "type": "string",
+      "maxLength": 100
+    },
+    "homepage": {
+      "description": "Project homepage (https).",
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^https:\\/\\/"
+    },
+    "engines": {
+      "type": "object",
+      "properties": {
+        "openship": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Semver range of Openship versions this plugin supports, e.g. >=1.40.0 <2.0.0."
+        }
+      },
+      "required": [
+        "openship"
+      ],
+      "description": "Host compatibility."
+    },
+    "contributes": {
+      "type": "object",
+      "properties": {
+        "apps": {
+          "minItems": 1,
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^apps\\/[a-z0-9]+(?:-[a-z0-9]+)*\\.json$",
+            "description": "Path of an app template inside the package."
+          },
+          "description": "App templates this plugin contributes."
+        }
+      },
+      "required": [
+        "apps"
+      ],
+      "additionalProperties": false,
+      "description": "What the plugin adds to Openship. v1 supports `apps` only."
+    }
+  },
+  "required": [
+    "manifestVersion",
+    "id",
+    "name",
+    "version",
+    "publisher",
+    "engines",
+    "contributes"
+  ],
+  "title": "Openship plugin manifest",
+  "description": "plugin.json for an external, declarative Openship plugin. See docs/adr/0001-external-plugin-architecture.md."
+}
