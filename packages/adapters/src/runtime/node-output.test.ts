@@ -93,6 +93,21 @@ describe("shared application output", () => {
     );
     expect(prepareNodeOutputCommand({ stack: "django" }, dir)).toBeUndefined();
   });
+  test("TanStack Start runs its Nitro .output bundle, and falls back to the configured command without one (#397)", async () => {
+    const dir = await fixture({ ".output/server/index.mjs": "console.log(process.cwd())" });
+    execFileSync("sh", ["-c", prepareNodeOutputCommand({ stack: "tanstack-start" }, dir)!]);
+    expect(execFileSync("sh", [".openship-start.sh"], { cwd: dir, encoding: "utf8" }).trim()).toBe(
+      await realpath(join(dir, ".output")),
+    );
+    const bare = await fixture({ "package.json": "{}" });
+    execFileSync("sh", [
+      "-c",
+      prepareNodeOutputCommand({ stack: "tanstack-start", startCommand: "printf fallback" }, bare)!,
+    ]);
+    expect(execFileSync("sh", [".openship-start.sh"], { cwd: bare, encoding: "utf8" })).toBe(
+      "fallback",
+    );
+  });
   test("rejects manifest traversal, handles absent optional assets, and recognizes a default package script", async () => {
     const dir = await fixture({
       ".next/standalone/server.js": "",

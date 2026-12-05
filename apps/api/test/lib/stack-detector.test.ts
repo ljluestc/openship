@@ -212,6 +212,16 @@ const POSITIVE_STACK_CASES: StackCase[] = [
     expectedStartCommand: "node .output/server/index.mjs",
   },
   {
+    name: "TanStack Start (Solid) - vite.config.ts + @tanstack/solid-start → tanstack-start, not vite (#397)",
+    files: files("package.json", "vite.config.ts", "src/"),
+    packageJson: {
+      dependencies: { "@tanstack/solid-start": "^1.0.0", "solid-js": "^1.9.0", vite: "^6.0.0" },
+    },
+    expectedStack: "tanstack-start",
+    expectedCategory: "fullstack",
+    expectedStartCommand: "node .output/server/index.mjs",
+  },
+  {
     name: "TanStack Start - pnpm lockfile uses pnpm build default (#400)",
     files: files("package.json", "vite.config.ts", "pnpm-lock.yaml"),
     packageJson: {

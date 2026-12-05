@@ -420,7 +420,12 @@ export const STACKS = {
     defaultPort: 3000,
     defaultBuildCommand: "vite build",
     defaultStartCommand: "node .output/server/index.mjs",
-    // Nitro/Vinxi server bundle is self-contained under .output — same shape as Nuxt.
+    // Nitro/Vinxi server bundle is self-contained under .output — same shape as
+    // Nuxt, so it shares the verified-output preparer: the bundle runs from
+    // .output and the automatic start command is used when the user hasn't
+    // overridden it. If a build emits no .output/server/index.mjs (e.g. no Nitro
+    // adapter), the configured start command is used unchanged. #397
+    serverOutput: { kind: "node", directory: ".output", entry: "server/index.mjs" },
     productionPaths: [".output"],
     detection: {
       // TanStack Start is Vite/Rsbuild-based; app.config.* is the older
@@ -437,7 +442,7 @@ export const STACKS = {
         "rsbuild.config.js",
         "rsbuild.config.mjs",
       ],
-      deps: ["@tanstack/react-start", "@tanstack/start"],
+      deps: ["@tanstack/react-start", "@tanstack/solid-start", "@tanstack/start"],
     },
   },
   astro: {
